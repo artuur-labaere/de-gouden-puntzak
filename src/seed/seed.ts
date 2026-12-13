@@ -89,7 +89,7 @@ export const PAGES = [
     title: 'De Gouden Puntzak',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The Pick-up opens soon".
+    // says "Online pick-up opens soon".
     intro:
       'De Gouden Puntzak is a fictional Belgian fry shop. Come by for crispy golden fries and homemade sauces',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing
@@ -107,7 +107,7 @@ export const PAGES = [
       { heading: 'Checks and repairs' },
       // No times here: the clinic's own page shows them from its record, once it is open.
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the Pick-up is open, you first book a time slot on its page.',
+        paragraph: 'Order your fries ahead and collect them at the counter. When online pick-up is open, you first book a pick-up time on its page.',
       },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.

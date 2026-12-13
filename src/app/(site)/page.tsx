@@ -37,7 +37,7 @@ export default async function HomePage() {
         image={imageFrom(picture)}
         actions={
           <ButtonLink href={clinic ? `/clinics/${clinic.slug}` : '/clinics'} size="lg">
-            Repair clinic
+            Pick-up
           </ButtonLink>
         }
       />
@@ -45,7 +45,7 @@ export default async function HomePage() {
       <section aria-labelledby="clinic" className="grid gap-block">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
           <Badge tone="coral">Skip the queue</Badge>
-          <h2 id="clinic" className="text-2xl">Repair clinic</h2>
+          <h2 id="clinic" className="text-2xl">Pick-up</h2>
           {clinic ? (
             <>
               <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
@@ -54,7 +54,7 @@ export default async function HomePage() {
             </>
           ) : (
             <>
-              <p className="font-semibold">The Pick-up opens soon</p>
+              <p className="font-semibold">Online pick-up opens soon</p>
               <p>When it opens, you can reserve a pick-up time here and collect your order at the counter.</p>
             </>
           )}

@@ -1,4 +1,4 @@
-// The Pick-up's list page, where the menu's "Repair clinic" link goes. It lists every clinic
+// The Pick-up's list page, where the menu's "Pick-up" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'
@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
-  description: 'Book a time slot at the De Gouden Puntzak Pick-up and bring your bicycle for a check or a repair.',
+  title: 'Pick-up',
+  description: 'Reserve a pick-up time at De Gouden Puntzak and collect your order at the counter.',
 }
 
 export default async function ClinicsPage() {
@@ -30,13 +30,13 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Repair clinic"
+        title="Pick-up"
         intro="Reserve a pick-up time first, so your order is ready when you arrive."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The Pick-up opens soon</p>
+          <p className="font-heading text-xl font-extrabold">Online pick-up opens soon</p>
           <p>When it opens, you can reserve a pick-up time on this page and collect your order at the counter.</p>
         </Notice>
       ) : (

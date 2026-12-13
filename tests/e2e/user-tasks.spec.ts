@@ -161,7 +161,7 @@ test.describe('task 2: book a time slot at the repair clinic', () => {
       const response = await page.goto(`/clinics/${clinic.slug}`)
       expect(response?.status()).toBe(500)
       await expect(page.getByRole('heading', { level: 1, name: 'This page could not be shown' })).toBeVisible()
-      await expect(page.getByRole('link', { name: 'All repair clinics' })).toBeVisible()
+      await expect(page.getByRole('link', { name: 'All Pick-ups' })).toBeVisible()
     } finally {
       runFixture('mend')
     }
