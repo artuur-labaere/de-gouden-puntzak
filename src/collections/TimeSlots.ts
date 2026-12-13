@@ -34,7 +34,7 @@ export const TimeSlots: CollectionConfig = {
       ),
     ],
     beforeChange: [
-      requireExistingRelation('clinic', 'clinics', 'This clinic no longer exists. Choose another clinic.'),
+      requireExistingRelation('clinic', 'clinics', 'This pick-up point no longer exists. Choose another pick-up point.'),
       preventCapacityReduction,
     ],
     afterRead: [
@@ -77,7 +77,7 @@ export const TimeSlots: CollectionConfig = {
       min: 1,
       validate: positiveInteger,
       admin: {
-        description: 'How many bicycles can be booked in this time slot. The clinic takes 2.',
+        description: 'How many orders can be booked in this time slot.',
       },
     },
     // Not stored: worked out from startsAt every time a time slot is read, for the list in /admin.
