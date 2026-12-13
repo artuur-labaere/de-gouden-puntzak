@@ -1,48 +1,22 @@
 # Requirements
-
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
-
+ 
+Written by: Gust, Artuur, Milan and Matteo (Team 22)
+ 
+What the site must do, written so that someone else can check it. Each requirement expresses a need of our users, and has a check that passes or fails on the live site.
+ 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A customer can reserve a pick-up time that still has places, with a name and an e-mail address, and sees a confirmation that says the order is saved, with its pick-up time. | Task 1. Customer: "I want my food ready when I arrive, without waiting in the queue." Owner: "I need to know before each pick-up time how many orders to prepare." Evidence: two comparable sites sell ordering ahead to skip the queue (see the brief, looked on 13 December 2026); we confirm the need with five customers at a chip shop before Hand-in 2. | On `/pickup`, choose a pick-up time, fill in the name "Test Customer" and the address `test@goudenpuntzak.example`, and send: the confirmation says the order is saved and shows the chosen time, and the order is listed in `/admin` under Orders. | not yet: not built |
+| R2 | A customer can choose one or more snacks with the reservation, and the order is saved with those snacks. | Task 1. Owner: "The kitchen must know which snacks to make for each order." Evidence: assumption; we confirm it with a chip shop owner before Hand-in 2. | On `/pickup`, tick "Frikandel" and "Medium chips" and send: in `/admin`, the order lists both snacks, and the snack "Frikandel" lists the order under Orders. | not yet: not built |
+| R3 | A customer cannot reserve a pick-up time that already has as many orders as it has places, and sees that it is full. | Task 1. Owner: "The kitchen can only make so many orders in a quarter of an hour." Evidence: assumption of 6 orders per quarter of an hour; we confirm the number with a chip shop owner before Hand-in 2. | In `/admin`, give a pick-up time 1 place and make one order for it: on `/pickup` that time shows as full and cannot be chosen. | not yet: not built |
+| R4 | A customer can choose only pick-up times that are still to come. | Task 1. Customer: "I want to pick up my food later today, not at a time that has passed." Evidence: follows from the promise of the site. | In `/admin`, add a pick-up time for yesterday: it does not appear on `/pickup`. | not yet: not built |
+| R5 | When a customer leaves a field empty or fills it in wrongly, the form says which field and what to do, and keeps the other answers. | Task 1. Customer: "If I make a mistake, I do not want to start again." Evidence: to be observed in our first test with a user (Hand-in 2). | On `/pickup`, send the form without an e-mail address: a message next to the e-mail field says what to fill in, and the name and the ticked snacks are still filled in. | not yet: not built |
+| R6 | When a customer sends the same form twice, one order is saved, not two. | Task 1. Owner: "The kitchen must not make the same order twice." Evidence: to be observed in our first test with a user (Hand-in 2). | On `/pickup`, fill in the form and double-click the button that sends it: in `/admin`, only one order with that name is listed. | not yet: not built |
+| R7 | When a pick-up time fills up while a customer is filling in the form, the customer is told it is full and can choose another time without losing the other answers. | Task 1. Customer: "Tell me honestly if my time is gone." Evidence: busy hours at a chip shop (Friday evening) are when the most customers order at once; we confirm with a chip shop owner before Hand-in 2. | Open `/pickup` in two windows for a time with 1 place left, send an order in the first window, then send in the second: the second says the time is full, and its name and snacks are still filled in. | not yet: not built |
+| R8 | A customer can narrow the menu to one category and to vegetarian snacks, and can share the narrowed menu as a link that shows the same snacks. | Task 2. Customer: "I do not eat meat: what can I take?" Evidence: a comparable site groups its menu by category (Frituur NiYo on Takeaway.com, looked on 13 December 2026); we confirm the vegetarian need with five customers before Hand-in 2. | On `/snacks`, choose the category "Snacks" and "Vegetarian only": only vegetarian snacks of that category show; copy the address, open it in a new private window: the same snacks show. | not yet: not built |
+| R9 | A customer can see the allergens of each snack, and for each allergen the snacks that contain it. | Task 2. Customer with an allergy: "I need to know what is in my snack before I order." Evidence: in Belgium, shops that sell food that is not pre-packed, including restaurants and snack bars, must tell customers which allergens their food contains (rule in force since 13 December 2014). | Open `/snacks/frikandel`: its allergens are listed, among them "Gluten". Open "Gluten": "Frikandel" is in its list of snacks. | not yet: not built |
+| R10 | The owner can change a snack's price, a pick-up time and the allergens of a snack without a developer. | Owner: "I change my prices and my opening times myself." Evidence: the chip shop has one owner and no budget for a developer (constraint in the brief). | In `/admin`, change the price of "Frikandel" to EUR 3.50 and save: `/snacks` shows EUR 3.50 after a reload. | not yet: not built |
+| R11 | A customer can use every page on a screen 390 px wide, without scrolling sideways. | All users. Customer: "I order on my phone on the way." Evidence: both comparable services offer ordering on a phone; we confirm with five customers before Hand-in 2. | Open `/`, `/snacks`, `/snacks/frikandel` and `/pickup` at 390 px wide in the browser's device view: no page scrolls sideways. | not yet: not built |
+| R12 | A customer can reserve a pick-up time with the keyboard alone, sees a label for every form field, and can always see where the focus is. | All users, including people who cannot use a mouse. Evidence: the course's user checklist for every pull request. | On `/pickup`, make a reservation using only Tab, Space and Enter: it succeeds, every field shows its label, and the focus is visible at every step. | not yet: not built |
+| R13 | Only staff can see the names and e-mail addresses of orders; no public page shows them. | Customer: "My name and e-mail address stay private." Evidence: customers' personal data must be protected; the project allows test data only. | Make an order, then open `/pickup` and `/snacks` in a private window without logging in: the customer's name and e-mail address appear on no page. | not yet: not built |
+| R14 | A customer on a phone sees the menu quickly. | All users. Customer: "I check the menu on the way, often on mobile data." Evidence: to confirm with five customers before Hand-in 2. | Run a speed test for mobile on `/snacks` of the live site (for example PageSpeed Insights): the performance score is at least 80. | not yet: not built |
