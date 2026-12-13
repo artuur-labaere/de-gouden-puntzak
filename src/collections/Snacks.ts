@@ -27,5 +27,12 @@ export const Snacks: CollectionConfig = {
       defaultValue: false,
       admin: { description: 'Tick when the snack has no meat or fish.' },
     },
+{
+  name: 'allergens',
+  type: 'relationship',
+  relationTo: 'allergens',
+  hasMany: true,
+},
+
   ],
 }
