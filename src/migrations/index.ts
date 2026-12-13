@@ -8,6 +8,7 @@ import * as migration_20261213_112917_remove_example from './20261213_112917_rem
 import * as migration_20261213_135946_pickup_seats from './20261213_135946_pickup_seats';
 import * as migration_20261213_142118_snacks_allergens from './20261213_142118_snacks_allergens';
 import * as migration_20261213_152251 from './20261213_152251';
+import * as migration_20261213_154945_group_size from './20261213_154945_group_size';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261213_152251.up,
     down: migration_20261213_152251.down,
-    name: '20261213_152251'
+    name: '20261213_152251',
+  },
+  {
+    up: migration_20261213_154945_group_size.up,
+    down: migration_20261213_154945_group_size.down,
+    name: '20261213_154945_group_size'
   },
 ];
