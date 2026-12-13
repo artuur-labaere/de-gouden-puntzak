@@ -90,6 +90,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    allergens: {
+      snacks: 'snacks';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -375,6 +378,7 @@ export interface Snack {
    * Tick when the snack has no meat or fish.
    */
   vegetarian?: boolean | null;
+  allergens?: (number | Allergen)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -390,6 +394,11 @@ export interface Allergen {
    */
   slug: string;
   description?: string | null;
+  snacks?: {
+    docs?: (number | Snack)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -629,6 +638,7 @@ export interface SnacksSelect<T extends boolean = true> {
   price?: T;
   category?: T;
   vegetarian?: T;
+  allergens?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -640,6 +650,7 @@ export interface AllergensSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  snacks?: T;
   updatedAt?: T;
   createdAt?: T;
 }

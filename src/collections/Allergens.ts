@@ -14,5 +14,11 @@ export const Allergens: CollectionConfig = {
     { name: 'name', type: 'text', required: true },
     slug,
     { name: 'description', type: 'textarea' },
+        {
+      name: 'snacks',
+      type: 'join',
+      collection: 'snacks',
+      on: 'allergens',
+    },
   ],
 }
