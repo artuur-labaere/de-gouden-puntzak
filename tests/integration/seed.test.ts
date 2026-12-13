@@ -216,7 +216,7 @@ describe.runIf(EXAMPLE.campusCycle)('the seeded content agrees with the fact she
     const p = await getTestPayload()
     await seed(p)
     const home = await bySlug(p, 'pages', 'home')
-    // The clinic is not in the seed (the home page says "The repair clinic opens soon"), so the
+    // The clinic is not in the seed (the home page says "Online pick-up opens soon"), so the
     // home page's own text does not promise it.
     expect(home.intro).not.toMatch(/clinic/i)
     const contact = await bySlug(p, 'pages', 'contact')
