@@ -75,7 +75,7 @@
   --color-info-wash: var(--color-blue-tint);
 
   /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-heading: var(--font-fredoka), var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
 

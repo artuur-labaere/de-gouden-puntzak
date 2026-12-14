@@ -2,7 +2,7 @@
 // the page itself in <main>, and the footer. The admin (/admin) has its own frame in (payload).
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Hanken_Grotesk } from 'next/font/google'
+import { Fredoka, Hanken_Grotesk } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
@@ -17,6 +17,13 @@ const hanken = Hanken_Grotesk({
   variable: '--font-hanken-grotesk',
 })
 
+// Fredoka, free to share (SIL Open Font Licence): our round, friendly heading font, like the letters on
+// a chip shop's board. Text stays in Hanken Grotesk, which is easier to read in long lines.
+const fredoka = Fredoka({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-fredoka',
+})
 export const metadata: Metadata = {
   // The site's name on the home page's tab; every other page gives its own part, and the name is added
   // after it (src/content/campus-cycle.ts, SITE_TITLE).
@@ -27,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={hanken.variable}>
+    <html lang="en" className={`${hanken.variable} ${fredoka.variable}`}>
       <body className="flex min-h-screen flex-col">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
