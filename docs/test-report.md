@@ -42,5 +42,3 @@ The report grows in two rounds. In the first round, one person did our primary t
 | Not tested | What could go wrong because of it |
 | --- | --- |
 | Our second task, finding the vegetarian snacks in a category | The menu's filter is not built yet, so we do not know whether customers find the vegetarian snacks |
-| A screen reader on a phone | A customer who relies on one may not hear that a pick-up time is full |
-| A laptop, and the keyboard only | We watched one person on a phone; a customer on a laptop or with the keyboard only may get stuck at a point we did not see |
