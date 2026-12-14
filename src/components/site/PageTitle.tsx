@@ -24,7 +24,7 @@ type PageTitleProps = {
   className?: string
 }
 
-export function PageTitle({ title, intro, tone = 'mint', image, imageAccent = 'coral', children, className }: PageTitleProps) {
+export function PageTitle({ title, intro, tone = 'yellow', image, imageAccent = 'coral', children, className }: PageTitleProps) {
   return (
     <header
       className={cn(
