@@ -128,9 +128,7 @@ before an event, do the reservation task yourself on the live site.
 
 - Orders per pick-up time, read in `/admin` under Bookings before each Friday evening. With 0 orders
   for a whole Friday, do the reservation task yourself on the live site.
-- Visits to the confirmation page compared with visits to the pick-up page, read in Vercel's
-  Analytics tab every week. When fewer than 1 in 5 visitors of the pick-up page reach the
-  confirmation, watch a customer do the task and look for what stops them.
+- Visits to the confirmation page per 100 visits to the pick-up page, read in Vercel's Analytics tab every week. With fewer than 20, watch a customer do the task and look for what stops them.
 
 How to run, change and deploy the site safely:
 
