@@ -54,6 +54,7 @@ list and each event's page. Status: checked.
 | The chip shop's address and e-mail address | How do I reach the chip shop? | The Site facts in `/admin` (made up: the address ends in `.example`) | The owner, in `/admin` under Site facts | Contact, footer | written |
 | Privacy text: what an order stores (name, e-mail address, pick-up time, how many people, note) and who can see it | What happens to my details? | The fields of the booking form and the `bookings` collection | The transactional task pair writes it; the owner checks it | Privacy | written |
 | About text: who runs the chip shop and what the site is for | Who are you, and why should I order ahead? | The project brief (`docs/brief.md`) | Artuur (content model and data) | About, Home | written |
+| Opening hours: the days and hours the chip shop is open | When can I come by? | The opening hours the owner gave the team (made up) | The owner, in `/admin` under Pages | Opening hours | written |
 
 ## Content model
 
@@ -112,7 +113,7 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | `/` | Says what De Gouden Puntzak offers and why you order ahead, with the pick-up point and a link to reserve | Pick-up, Menu, About, Contact |
+| Home | `/` | Says what De Gouden Puntzak offers and why you order ahead, with the pick-up point and a link to reserve | Pick-up, Menu, About, Contact, Opening hours |
 | Pick-up | `/pickup` | The list of pick-up points, where the menu's "Pick-up" link goes | Each pick-up point's page |
 | A pick-up point | `/pickup/<slug>` | Shows the day and hours, the seats inside, the coming pick-up times with their places left, and the order form | The confirmation page |
 | Menu | `/snacks` | The list of snacks with their price, which a customer can narrow to one category and to vegetarian snacks | Each snack's page |
@@ -120,6 +121,7 @@ event's page (`/events/<slug>`), which shows the seats left and the reservation 
 | An allergen | `/allergens/<slug>` | Explains the allergen and lists the snacks that contain it | Each snack's page |
 | About | `/about` | Who runs the chip shop and what the site is for | Pick-up, Contact |
 | Contact | `/contact` | The chip shop's address and e-mail address | Home |
+| Opening hours | `/opening-hours` | The days and hours the chip shop is open, so a customer knows when to come by or book a pick-up time | Pick-up |
 
 | Page that does not count | Address |
 | --- | --- |
@@ -139,11 +141,11 @@ users use, and give your reason where a choice was not obvious.
 
 </td></tr></table>
 
-- **The words in our main menu:** "Home", "Pick-up", "Menu", "About", "Contact"
+- **The words in our main menu:** "Home", "Pick-up", "Menu", "About", "Contact", "opening hours"
 - **Why users will understand these words:** Customers of a chip shop ask for "the menu" when they
   want to know what there is and what it costs, so we chose "Menu" over "Snacks", which is only one of
   the four categories. We chose "Pick-up" over "Book" or "Reserve" because the customer comes to pick
-  up an order, not to book a seat; the word matches the counter where they collect it.
+  up an order, not to book a seat; the word matches the counter where they collect it. We chose "Opening hours" because customers ask "when are you open?" before they decide to come by.
 
 ## Each user task, step by step
 
@@ -177,9 +179,10 @@ steps on the live site without asking you.
 **Task 2:** Find the vegetarian snacks in a category
 
 1. On the home page, the user chooses "Menu" in the menu.
-2. The Menu page shows all snacks with their price. The user chooses the category "Snacks", ticks
-   "Vegetarian only" and applies the filter.
-3. The list now shows only the vegetarian snacks in that category. The user opens one of them.
+2. The Menu page shows "All snacks: 7" and every snack with its price. Under "Category" the user
+   chooses "Snacks", ticks "Vegetarian only" and chooses **Show snacks**.
+3. The page now says "Vegetarian Snacks: 2" and shows only the vegetarian snacks in that category.
+   The user opens one of them.
 4. The snack's page shows its description, its price, that it is vegetarian, and its allergens.
    The user opens one allergen to see which other snacks contain it.
 5. The user knows which vegetarian snack they can order, at what price, and what is in it.
