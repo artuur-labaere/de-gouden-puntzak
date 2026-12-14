@@ -20,6 +20,7 @@ most important problem you saw. In the second round, a person does the same task
 change, and you write the release check.
 
 ## What was tested, and how
+We tested the site by making a friend try to book a pick-up slot.
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -35,13 +36,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** try to book a time slot for a pick-up order
+- **Who took part:** they saw the layout and what the site was about
+- **Success:** If they can book a time slot on their own
+- **Version of the site:**the live site
+- **Device and browser:**her own phone on a browser
+- **Place:** her home
+- **Date of the test:**13 December 2026
 
 ## What we saw
 
@@ -59,7 +60,7 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | she was looking at the pictures and stopped booking for a second | the pictures were not in line withe the content on her screen | would other people have the same reaction? |
 
 ## What we changed, and the retest
 
@@ -79,12 +80,11 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
-
-## The release check
+- **Finding:** the pictures were unclear pull request "Usibility fix: our own foto's instead of the bycicle tools." 
+- **Fixed or not fixed:** The foto's did not match the content and therefor my friend was confused
+- **What we changed:** we changed the foto's so they matched the content, this way my friend could not possibly doubt about what he was doing.
+- **Pull request:** "Usibility fix: our own foto's instead of the bycicle tools." 
+## The release check: Retest: he could book the time slot correctly without any doubt.
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -99,9 +99,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- *Device and browser: a laptop with Chrome and a phone with its own browser. Keyboard only
+and phone width: both tasks completed; everything worked.
+there was nothing left to fix.
 
 ## Not tested yet
 
@@ -116,4 +116,4 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+|A screen reader on a phone: a user who relies on one may not hear that an event is full.| A screen reader on a phone: a user who relies on one may not hear that an event is full. |
