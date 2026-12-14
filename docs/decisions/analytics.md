@@ -26,8 +26,10 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure how Frituur De Gouden Puntzak's site is used, and with which tool?
+- **The need or requirement behind it:** The owner wants to know how many people who open the
+  pick-up page go on to reserve a pick-up time (task 1, requirement R1), and which pages customers
+  open on their phone (R11, R14).
 
 ## Options considered
 
@@ -45,8 +47,9 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | Nothing is collected, so there is nothing to explain on the privacy page and nothing to maintain. | We cannot see whether anyone opens the pick-up page or reaches the confirmation. |
+| Vercel Web Analytics | Page views per page, per country and per device, in the Vercel project we already use; the starter already holds its code. | Free on our Vercel plan, two switches to turn on; on the free plan we see page views only, no custom events. |
+| Matomo | Detailed statistics, with events and funnels, on a server we would control. | Nobody hosts it for us: we would need a server, an account and time to install and maintain it. |
 
 ## The decision
 
@@ -63,10 +66,18 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** Vercel Web Analytics.
+- **What we installed, and where its settings are:** The line `NEXT_PUBLIC_ANALYTICS=vercel` in the
+  file `.env.production` in the root of the repository (pull request #16), and **Enable** on the
+  Analytics tab of the Vercel project `de-gouden-puntzak`. The code that loads it is in
+  `src/app/(site)/layout.tsx`.
+- **How we checked that it does what we expected:** We opened `https://de-gouden-puntzak.vercel.app`
+  in a browser without an ad blocker, with the Network tab of the developer tools open, reloaded
+  the page and saw a request for `script.js` and then a request named `view`. Then we did task 1
+  once, reserving a pick-up time, and saw the visits to the home page, the pick-up page and the
+  confirmation page arrive on the Analytics tab in Vercel.
+- **Who took part in the decision:** Artuur (owner of the Vercel project), with Matteo, Gust and
+  Milan.
 
 ## Why
 
@@ -81,8 +92,14 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** It needs no second account and no server, because the site already runs on
+  Vercel and the starter already holds the code (we read `src/lib/analytics.ts` and
+  `src/app/(site)/layout.tsx`). Vercel's documentation says Web Analytics uses no cookies, so it
+  adds no cookie banner to our site. Page views are enough to compare the visits to the pick-up page
+  with the visits to the confirmation page.
+- **What this evidence cannot tell us:** Page views do not tell us why a customer leaves the
+  pick-up page without reserving, or whether the order was the one they wanted; only watching a
+  person do the task (our test report) can tell us that.
 
 ## Consequences
 
@@ -96,11 +113,17 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** No money on our current Vercel plan; about half an hour to
+  switch it on and check it.
+- **Who maintains it:** The owner of the Vercel project (Artuur).
+- **What we give up:** On the free plan we see page views only, without custom events, so we count
+  reservations by the visits to the confirmation page, not by the saved orders themselves; visitors
+  with an ad blocker are not counted.
+- **How we could leave the tool later:** Remove the line from `.env.production` in a pull request,
+  and choose **Disable** on the Analytics tab in Vercel.
+- **The data it collects about our users, and whether it needs a cookie banner:** Which pages are
+  visited, from which country, on which kind of device and browser, without cookies and without
+  names or e-mail addresses; it needs no cookie banner.
 
 ## Facts read on
 
@@ -115,7 +138,10 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel Web Analytics: overview | https://vercel.com/docs/analytics | 14 December 2026 |
+| Vercel Web Analytics: limits and pricing | https://vercel.com/docs/analytics/limits-and-pricing | 14 December 2026 |
+| Vercel Web Analytics: privacy and compliance | https://vercel.com/docs/analytics/privacy-policy | 14 December 2026 |
+| Matomo: requirements to host it yourself | https://matomo.org/faq/on-premise/matomo-requirements/ | 14 December 2026 |
 
 ## Review when
 
@@ -129,4 +155,4 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review it when the owner wants to know which snacks are ordered most, or how many orders each pick-up time gets, because page views on the free plan cannot answer that.
