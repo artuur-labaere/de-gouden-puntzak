@@ -1,5 +1,7 @@
 # Hand-over
 
+Written by: Artuur (owner), with Matteo, Gust and Milan (Team 22)
+
 Everything the next owner of this site needs. Never write a
 password, a secret or a connection string in this file.
 
@@ -28,16 +30,16 @@ repository must be transferred to the library before that member leaves.
 
 </td></tr></table>
 
-- **Live site:** TODO: its address
-- **Repository:** TODO: its address
-- **Admin screen:** TODO: its address
+- **Live site:** https://de-gouden-puntzak.vercel.app
+- **Repository:** https://github.com/artuur-labaere/de-gouden-puntzak
+- **Admin screen:** https://de-gouden-puntzak.vercel.app/admin
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | TODO: |
-| Vercel | the live site and its settings | TODO: |
-| Neon | the database (connected through Vercel) | TODO: |
-| Vercel Blob | the images | TODO: |
+| GitHub | the code | The account `artuur-labaere`, which belongs to one team member (Artuur). Gap: the repository must be transferred to the chip shop before Artuur leaves. |
+| Vercel | the live site and its settings | Artuur's Vercel account, which also holds the secrets `PAYLOAD_SECRET`, `FIRST_ADMIN_EMAIL` and `FIRST_ADMIN_PASSWORD` in the project's Environment Variables. Gap: no second person can log in. |
+| Neon | the database | Artuur's Neon account, created through Vercel's Storage tab; its API key for the preview clean-up is a secret in GitHub (`NEON_API_KEY`). |
+| Vercel Blob | the images | Artuur's Vercel account, through the project's Storage tab (`BLOB_READ_WRITE_TOKEN` in Vercel's settings). |
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -63,12 +65,12 @@ without help.
 
 | Responsibility | Owner (a role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
-| Content | TODO: | TODO: | TODO: |
-| Access | TODO: | TODO: | TODO: |
-| Updates | TODO: | TODO: | TODO: |
-| Monitoring | TODO: | TODO: | TODO: |
-| Backup and restore | TODO: | TODO: | TODO: |
-| Ownership | TODO: | TODO: | TODO: |
+| Content |Content model and data | Content model and data, Informational task and Transactional task, as editors in /admin| 14 December 2026 |
+| Access | Releases and repository | Releases and repository, Content model and data as admin in /admin under Users | 14 December 2026 |
+| Updates | Releases and repository | Releases and repository, Content model and dataon GitHub and Vercel | 14 December 2026 |
+| Monitoring | Research and testing | Research and testing, Content model and dataon the live site; Releases and repository, on Vercel and GitHub | 14 December 2026 |
+| Backup and restore | Content model and data |Releases and repository, Content model and data on Neon through Vercel | 14 December 2026 |
+| Ownership | Releases and repository | Releases and repository, Content model and data | 14 December 2026 |
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -80,9 +82,11 @@ developer.
 
 </td></tr></table>
 
-- **Who edits which content in `/admin`:** TODO:
-- **How a new editor gets an account:** TODO:
-- **What needs a developer:** TODO:
+- **Who edits which content in `/admin`:** The members of the team
+- **How a new editor gets an account:** The admin (Artuur) makes it in `/admin`, under
+  Users, then Create New, and gives the new editor the first password in person, never by e-mail.
+- **What needs a developer:** A new field, a new collection or a change to the order form, because
+  each needs code, a migration and a pull request.
 
 ## Left out, and in which order
 
@@ -100,11 +104,15 @@ Test it before the library announces the site.
 
 </td></tr></table>
 
-1. TODO: the first thing to build next, and what users lose without it
-2. TODO: the next one, and what users lose without it
 
-- **What does not work yet, or could break:** TODO:
-- **What to do about it:** TODO:
+1. Online payment: customers pay at the counter; left out because the project takes no payments.
+2. Delivery to the customer's home: the chip shop has no driver, and the need is to skip the queue.
+
+
+- **What does not work yet, or could break:** the order form was
+  never tried with a screen reader on a phone; the database restore was never tried.
+- **What to do about it:**  Try one order with a screen reader on a phone,
+  and restore the database once on test data.
 
 ## How you will know it works
 
@@ -118,8 +126,11 @@ before an event, do the reservation task yourself on the live site.
 
 </td></tr></table>
 
-- TODO: what is counted, where it is read, and the number that makes the owner act
-- TODO: a second measure, in the same way
+- Orders per pick-up time, read in `/admin` under Bookings before each Friday evening. With 0 orders
+  for a whole Friday, do the reservation task yourself on the live site.
+- Visits to the confirmation page compared with visits to the pick-up page, read in Vercel's
+  Analytics tab every week. When fewer than 1 in 5 visitors of the pick-up page reach the
+  confirmation, watch a customer do the task and look for what stops them.
 
 How to run, change and deploy the site safely:
 
@@ -136,13 +147,11 @@ member has tried it on the preview.
 </td></tr></table>
 
 - On your own computer: `docs/guides/local-setup.md`.
-- TODO: anything your project does differently, or write "Nothing different".
-- A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
-  Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
+- Run 'npm' : Only the content-model pair creates migrations.
+- A change reaches the live site through `main`, check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
   with its preview and its AI note. Its author waits for the starter's checks, reads what they say,
   and merges it into `main`.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
-  build runs. A revert leaves the database as it is: a migration that has already run stays.
-- TODO: keep the steps "How a change goes live" and "How we go back" or change them, then delete this line.
+  build runs. 
