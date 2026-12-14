@@ -4,11 +4,12 @@
 // every page at once.
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
+import { FramedCard } from '@/components/site/FramedCard'
 import { Hero } from '@/components/site/Hero'
 import { Notice } from '@/components/site/Notice'
 import { Badge } from '@/components/ui/badge'
 import { SITE_NAME } from '@/content/campus-cycle'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { formatPrice, formatWhen, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 // Read the database on every visit, never once while the site is built: editors' changes then show
@@ -19,6 +20,13 @@ export const dynamic = 'force-dynamic'
 // its file name here.
 const HOME_IMAGE = 'frituur-home'
 
+// "How it works": the three steps of ordering ahead, in the order the customer does them.
+const STEPS = [
+  { title: 'Reserve a time', text: 'Choose a pick-up time online that still has places left.' },
+  { title: 'Order at the counter', text: 'Tell us at the counter what you would like: chips, snacks, sauces or drinks.' },
+  { title: 'Pick up and pay', text: 'Your order is ready at your time. You pay when you pick it up.' },
+]
+
 export default async function HomePage() {
   const payload = await getPayload({ config })
   // One after the other, not all at once: simple to read, and quick enough for a page this small.
@@ -28,6 +36,10 @@ export default async function HomePage() {
   const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
   // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+  // "From our menu": three snacks from the menu's "Snacks" part, to show what there is and what it costs.
+  const snacks = (
+    await payload.find({ collection: 'snacks', where: { category: { equals: 'Snacks' } }, sort: 'name', depth: 0, limit: 3 })
+  ).docs
 
   return (
     <div className="grid gap-section pt-6 sm:pt-10">
@@ -42,7 +54,37 @@ export default async function HomePage() {
         }
       />
 
-      <section aria-labelledby="clinic" className="grid gap-block">
+      <section aria-labelledby="how" className="grid gap-block">
+        <h2 id="how" className="text-3xl">How it works</h2>
+        <ol className="grid gap-block sm:grid-cols-3">
+          {STEPS.map((step, index) => (
+            <li key={step.title} className="framed grid content-start gap-2 p-6 offset-yellow">
+              <span aria-hidden="true" className="font-heading text-4xl font-bold text-ink">{index + 1}</span>
+              <h3 className="text-xl">{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {snacks.length > 0 && (
+        <section aria-labelledby="menu" className="grid gap-block">
+          <h2 id="menu" className="text-3xl">From our menu</h2>
+          <ul className="grid gap-block sm:grid-cols-3">
+            {snacks.map((snack) => (
+              <li key={snack.id} className="grid">
+                <FramedCard title={snack.name} href={`/snacks/${snack.slug}`} accent="yellow">
+                  <p className="font-semibold">{formatPrice(snack.price)}</p>
+                  {snack.vegetarian && <Badge tone="mint">Vegetarian</Badge>}
+                </FramedCard>
+              </li>
+            ))}
+          </ul>
+          <ButtonLink href="/snacks" variant="secondary" className="w-fit">See the whole menu</ButtonLink>
+        </section>
+      )}
+
+      <section aria-labelledby="clinic" className="grid gap-block lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
         <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
           <Badge tone="coral">Skip the queue</Badge>
           <h2 id="clinic" className="text-2xl">Pick-up</h2>
