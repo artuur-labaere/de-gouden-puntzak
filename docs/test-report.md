@@ -33,12 +33,15 @@ The report grows in two rounds. In the first round, one person did our primary t
 
 ## The release check
 
-- **Device and browser:** Not run yet: the release check comes before the final team hand-in.
-- **What we found with the keyboard only, and at phone width:** Not run yet: the release check comes before the final team hand-in.
-- **Our decision:** Not run yet: the release check comes before the final team hand-in.
+Written by: Matteo
+
+- **Device and browser:** Smartphone, Google Chrome, connected to the home Wi-Fi network. The website was tested at a viewport width of 390 px. 
+
+- **What we found with the keyboard only, and at phone width:** Both tasks were checked using only the keyboard. The booking task could be completed successfully. The vegetarian snack task could not be completed because the category filter was not yet implemented. At 390 px, the booking pages remained usable and the main content fitted on the screen. No major layout problems were noticed.
+- **Our decision:** Release with a follow-up: implement and test the vegetarian snack category filter. Screen-reader accessibility and other devices were not tested.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Our second task, finding the vegetarian snacks in a category | The menu's filter is not built yet, so we do not know whether customers find the vegetarian snacks |
+| No additional tests remain within the scope of our current test plan. | Further testing may still reveal issues on devices, browsers or under circumstances that were not included in our tests. |
