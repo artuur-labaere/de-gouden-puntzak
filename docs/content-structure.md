@@ -1,3 +1,5 @@
+For teams; a learner working alone can delete this file.
+
 Content and structure
 
 Written by: Artuur (content model and data), with Matteo, Gust and Milan (Team 22)
