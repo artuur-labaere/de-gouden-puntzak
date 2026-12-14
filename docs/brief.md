@@ -55,4 +55,3 @@ The short description of our site: who it is for and what it does. The details a
 | --- | --- | --- |
 | Online payment | The project takes no payments; customers pay at the counter. | The chip shop wants to cut the time at the counter and has a budget for a payment service. |
 | Delivery to the customer's home | The chip shop has no driver; the need is to skip the queue, not to deliver. | Customers ask for delivery more than once a week. |
-| Customer accounts and order history | A pick-up order needs only a name and an e-mail address. | Customers ask to repeat an earlier order quickly. |
